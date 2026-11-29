@@ -1,4 +1,5 @@
 .DS_Store
 *.figcraft
 xborderos-*.png
+!assets/social/xborderos-og.png
 scripts/

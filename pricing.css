@@ -17,7 +17,7 @@
 .price-card ul { flex: 1; list-style: none; margin: 20px 0 30px; padding: 20px 0 0; border-top: 1px solid var(--line); }
 .price-card li { margin: 13px 0; color: #41516a; font-size: 14px; }
 .price-card li::before { content: "✓"; margin-right: 10px; color: var(--primary); font-weight: 800; }
-.price-card small { margin-top: 12px; color: #8290a3; text-align: center; }
+.price-card small { margin-top: 12px; color: #59687d; text-align: center; }
 .button-outline { border: 1px solid var(--line); background: white; color: var(--ink); }
 .pricing-disclosure { max-width: 930px; margin: 38px auto 0; color: var(--muted); font-size: 12px; line-height: 1.6; text-align: center; }
 .login-page { background: #f5f7fb; }
