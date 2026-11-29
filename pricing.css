@@ -1,0 +1,47 @@
+.pricing-section { background: #edf1f6; }
+.pricing-heading { max-width: 760px; margin: 0 auto 56px; text-align: center; }
+.pricing-heading h2 { margin: 18px 0; font-size: clamp(2.4rem, 4vw, 3.25rem); line-height: 1.08; letter-spacing: -.045em; }
+.pricing-heading > p:last-child { color: var(--muted); font-size: 17px; line-height: 1.7; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+.price-card { display: flex; flex-direction: column; padding: 32px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 5px 22px #1427480b; }
+.price-card.featured { border: 2px solid var(--primary); box-shadow: 0 14px 36px #2563eb1c; }
+.price-card h3 { margin: 22px 0 18px; font-size: 22px; }
+.plan-label { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.price { display: flex; align-items: end; gap: 13px; min-height: 75px; }
+.price strong { font-size: 64px; line-height: .9; letter-spacing: -.06em; }
+.price span { max-width: 150px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.price-copy { display: block; }
+.price-copy strong { display: block; font-size: 30px; letter-spacing: -.04em; }
+.price-copy span { display: block; max-width: none; margin-top: 10px; }
+.price-note { min-height: 66px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.price-card ul { flex: 1; list-style: none; margin: 20px 0 30px; padding: 20px 0 0; border-top: 1px solid var(--line); }
+.price-card li { margin: 13px 0; color: #41516a; font-size: 14px; }
+.price-card li::before { content: "✓"; margin-right: 10px; color: var(--primary); font-weight: 800; }
+.price-card small { margin-top: 12px; color: #8290a3; text-align: center; }
+.button-outline { border: 1px solid var(--line); background: white; color: var(--ink); }
+.pricing-disclosure { max-width: 930px; margin: 38px auto 0; color: var(--muted); font-size: 12px; line-height: 1.6; text-align: center; }
+.login-page { background: #f5f7fb; }
+.login-shell { display: grid; min-height: 100vh; grid-template-columns: minmax(420px, .95fr) 1.1fr; }
+.login-brand-panel { display: flex; flex-direction: column; padding: 60px 64px; background: #101d36; color: white; }
+.login-statement { margin: auto 0; padding: 80px 0; }
+.login-statement h1 { max-width: 620px; margin: 0; font-size: clamp(2.9rem, 4.5vw, 4.4rem); line-height: 1.12; letter-spacing: -.045em; }
+.login-statement p { max-width: 520px; margin-top: 38px; color: #c7d2e2; font-size: 18px; line-height: 1.75; }
+.product-credit { color: #8fa5c3; font-size: 12px; }
+.login-form-panel { display: flex; align-items: center; justify-content: center; padding: 50px; }
+.login-form { width: min(100%, 520px); color: var(--ink); }
+.back-link { display: inline-block; margin-bottom: 60px; color: var(--primary); font-size: 13px; font-weight: 700; }
+.login-form h2 { margin: 18px 0 10px; font-size: 34px; letter-spacing: -.035em; }
+.login-form > p:not(.eyebrow) { color: var(--muted); font-size: 17px; }
+.workspace-links { display: grid; gap: 12px; margin-top: 36px; }
+.workspace-links .button { width: 100%; }
+.login-note { margin-top: 28px !important; font-size: 13px !important; line-height: 1.6; }
+.login-page .button-outline { color: var(--ink); }
+@media (max-width: 900px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+  .price-note { min-height: 0; }
+  .login-shell { grid-template-columns: 1fr; }
+  .login-brand-panel { min-height: 46vh; padding: 36px 28px; }
+  .login-statement { padding: 80px 0 50px; }
+  .login-form-panel { padding: 64px 24px; }
+  .back-link { margin-bottom: 40px; }
+}

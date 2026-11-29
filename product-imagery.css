@@ -1,0 +1,71 @@
+/* Product-authentic marketing compositions sourced from the editable FigCraft frontend boards. */
+.hero-product {
+  min-height: 690px;
+  background: url("assets/product/merchant-overview.png") 100% 105px / 650px auto no-repeat;
+}
+.hero-product > * { display: none; }
+.hero-product::before,
+.hero-product::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  display: block;
+  background-color: #f5f7fb;
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% auto;
+  border: 7px solid #fff;
+  box-shadow: 0 28px 70px #0008;
+}
+.hero-product::before {
+  left: -10px;
+  bottom: 8px;
+  width: 205px;
+  height: 450px;
+  background-image: url("assets/product/guest-checkout.png");
+  border-radius: 27px;
+}
+.hero-product::after {
+  right: -6px;
+  bottom: -15px;
+  width: 190px;
+  height: 315px;
+  background-image: url("assets/product/payment-confirmed.png");
+  border-radius: 18px;
+}
+.workspace-demo {
+  min-height: 525px;
+  padding: 0;
+  overflow: hidden;
+  background: #f5f7fb url("assets/product/merchant-overview.png") top left / 700px auto no-repeat;
+}
+.workspace-demo > * { display: none; }
+.journey article { position: relative; overflow: hidden; padding-bottom: 94px; }
+.journey article::after {
+  content: "";
+  position: absolute;
+  right: 15px;
+  bottom: 12px;
+  left: 15px;
+  height: 68px;
+  border: 1px solid var(--xb-border);
+  background-color: #f5f7fb;
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+}
+.journey article:nth-of-type(1)::after,
+.journey article:nth-of-type(2)::after { background-image: url("assets/product/bill-history.png"); }
+.journey article:nth-of-type(3)::after { background-image: url("assets/product/guest-checkout.png"); background-position: 50% 8%; }
+.journey article:nth-of-type(4)::after { background-image: url("assets/product/payment-confirmed.png"); background-position: 50% 6%; }
+.product-source-note { color: var(--xb-secondary); font-size: 11px; }
+@media (max-width: 1000px) {
+  .hero-product { min-height: 700px; background-position: 100% 80px; }
+  .workspace-demo { background-size: 100% auto; }
+}
+@media (max-width: 650px) {
+  .hero-product { min-height: 600px; background-position: 50% 55px; background-size: 350px auto; }
+  .hero-product::before { left: 0; width: 158px; height: 350px; }
+  .hero-product::after { right: 0; width: 142px; height: 245px; }
+  .workspace-demo { min-height: 300px; }
+}
