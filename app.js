@@ -111,3 +111,5 @@ document.querySelectorAll('.price-card').forEach((card) => {
     .replaceAll('Activate free entitlement', 'Get started for free')
     .replaceAll('orchestration rate', 'platform transaction fee');
 });
+
+import('./motion.js');
