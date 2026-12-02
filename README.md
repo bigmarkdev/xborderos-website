@@ -6,7 +6,7 @@ A responsive public website for XBorder OS, positioned as modern checkout infras
 
 - Responsive single-page website
 - Product, workflow, merchant use-case, trial, and security sections
-- Dedicated pricing section and application-style login page
+- Dedicated pricing section and Slack-inspired workspace finder login page
 - Redesigned desktop and mobile Phase 1 landing-page frames
 - Product-led hero combining merchant workspace, customer checkout, QR request, and verified payment status
 - Marketing product imagery sourced from the editable frontend FigCraft boards
@@ -32,6 +32,7 @@ Then open `http://localhost:8000`.
 ├── app.js
 ├── index.html
 ├── login.html
+├── login.js             Mock workspace lookup used by the login page
 ├── pricing.css
 ├── phase1.css
 ├── product-imagery.css
@@ -49,6 +50,10 @@ Then open `http://localhost:8000`.
 
 The current website presents 50 successful transactions with XBorderOS orchestration fees waived for up to 45 days. Payment-provider fees and provider approval requirements still apply. Update the offer consistently in `index.html` and the FigCraft source if the commercial policy changes.
 
+## Workspace finder
+
+`login.html` currently uses a mock allowlist in `login.js` to demonstrate workspace discovery without a production API. Try `michahotels`, `lagos-grand-hotel`, or `acme`. A successful lookup offers a link to `https://{slug}.pos.xborderos.com`. The new-workspace action is also a mock. Replace both with authenticated, rate-limited backend flows before launch.
+
 ## Before launch
 
-Replace the placeholder `hello@xborderos.com` email and login link with production destinations. Legal and compliance teams should approve the final trial terms and provider disclosures.
+Replace the placeholder `hello@xborderos.com` email and mock workspace flows with production services. Legal and compliance teams should approve the final trial terms and provider disclosures.

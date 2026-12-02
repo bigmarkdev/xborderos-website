@@ -36,6 +36,30 @@
 .workspace-links .button { width: 100%; }
 .login-note { margin-top: 28px !important; font-size: 13px !important; line-height: 1.6; }
 .login-page .button-outline { color: var(--ink); }
+.workspace-finder { display: grid; gap: 14px; margin-top: 34px; }
+.workspace-finder label { color: var(--ink); font-size: 13px; font-weight: 750; }
+.workspace-input-wrap { display: flex; min-height: 56px; overflow: hidden; border: 1px solid #cdd6e3; border-radius: 9px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.workspace-input-wrap:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px #2563eb1f; }
+.workspace-input-wrap input { width: 100%; min-width: 90px; border: 0; outline: 0; padding: 0 4px; color: var(--ink); background: transparent; font: inherit; }
+.workspace-input-wrap span { display: flex; align-items: center; color: #78869a; font-size: 13px; white-space: nowrap; }
+.workspace-input-wrap .workspace-prefix { padding-left: 16px; }
+.workspace-input-wrap span:last-child { padding-right: 16px; }
+.workspace-finder .button { width: 100%; border: 0; cursor: pointer; }
+.workspace-status { min-height: 20px; margin: 0 !important; color: var(--muted); font-size: 13px !important; }
+.workspace-status.success { color: #087443; }
+.workspace-status.error { color: #b42318; }
+.workspace-result { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 14px; align-items: center; margin-top: 14px; padding: 15px; border: 1px solid #d9e1eb; border-radius: 12px; background: #fff; box-shadow: 0 8px 26px #1427480c; }
+.workspace-logo { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 10px; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: .04em; }
+.workspace-details { min-width: 0; }
+.workspace-details strong, .workspace-details span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.workspace-details strong { color: var(--ink); font-size: 14px; }
+.workspace-details span { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.workspace-open { color: var(--primary); font-size: 13px; font-weight: 750; white-space: nowrap; }
+.example-workspace, .signup-link { border: 0; padding: 0; color: var(--primary); background: transparent; font: inherit; font-weight: 700; cursor: pointer; }
+.workspace-signup { display: grid; gap: 5px; margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); }
+.workspace-signup strong { color: var(--ink); font-size: 14px; }
+.workspace-signup > span { color: var(--muted); font-size: 13px; }
+.workspace-signup .signup-link { width: max-content; margin-top: 7px; }
 @media (max-width: 900px) {
   .pricing-grid { grid-template-columns: 1fr; }
   .price-note { min-height: 0; }
@@ -44,4 +68,12 @@
   .login-statement { padding: 80px 0 50px; }
   .login-form-panel { padding: 64px 24px; }
   .back-link { margin-bottom: 40px; }
+}
+@media (max-width: 520px) {
+  .workspace-input-wrap span { font-size: 11px; }
+  .workspace-input-wrap .workspace-prefix { padding-left: 10px; }
+  .workspace-input-wrap span:last-child { padding-right: 10px; }
+  .workspace-result { grid-template-columns: 44px minmax(0, 1fr); }
+  .workspace-logo { width: 44px; height: 44px; }
+  .workspace-open { grid-column: 2; }
 }
