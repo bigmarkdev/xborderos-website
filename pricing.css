@@ -55,11 +55,7 @@
 .workspace-details strong { color: var(--ink); font-size: 14px; }
 .workspace-details span { margin-top: 4px; color: var(--muted); font-size: 12px; }
 .workspace-open { color: var(--primary); font-size: 13px; font-weight: 750; white-space: nowrap; }
-.example-workspace, .signup-link { border: 0; padding: 0; color: var(--primary); background: transparent; font: inherit; font-weight: 700; cursor: pointer; }
-.workspace-signup { display: grid; gap: 5px; margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); }
-.workspace-signup strong { color: var(--ink); font-size: 14px; }
-.workspace-signup > span { color: var(--muted); font-size: 13px; }
-.workspace-signup .signup-link { width: max-content; margin-top: 7px; }
+.example-workspace { border: 0; padding: 0; color: var(--primary); background: transparent; font: inherit; font-weight: 700; cursor: pointer; }
 @media (max-width: 900px) {
   .pricing-grid { grid-template-columns: 1fr; }
   .price-note { min-height: 0; }

@@ -13,7 +13,6 @@ const company = document.querySelector('#workspace-company');
 const workspaceUrl = document.querySelector('#workspace-url');
 const openLink = document.querySelector('#workspace-open');
 const exampleButton = document.querySelector('#example-workspace');
-const signupButton = document.querySelector('#mock-signup');
 
 function normalizeSlug(value) {
   return value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
@@ -58,10 +57,4 @@ form.addEventListener('submit', (event) => {
 exampleButton.addEventListener('click', () => {
   input.value = 'michahotels';
   input.focus();
-});
-
-signupButton.addEventListener('click', () => {
-  result.hidden = true;
-  status.textContent = 'Workspace signup is coming soon. This is a preview for now.';
-  status.className = 'workspace-status success';
 });

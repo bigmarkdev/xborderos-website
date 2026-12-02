@@ -52,7 +52,7 @@ The current website presents 50 successful transactions with XBorderOS orchestra
 
 ## Workspace finder
 
-`login.html` currently uses a mock allowlist in `login.js` to demonstrate workspace discovery without a production API. Try `michahotels`, `lagos-grand-hotel`, or `acme`. A successful lookup offers a link to `https://{slug}.pos.xborderos.com`. The new-workspace action is also a mock. Replace both with authenticated, rate-limited backend flows before launch.
+`login.html` currently uses a mock allowlist in `login.js` to demonstrate workspace discovery without a production API. Try `michahotels`, `lagos-grand-hotel`, or `acme`. A successful lookup offers a link to `https://{slug}.pos.xborderos.com`. Workspace creation is intentionally excluded because it belongs to merchant onboarding. Replace the mock lookup with an authenticated, rate-limited backend flow before launch.
 
 ## Before launch
 
