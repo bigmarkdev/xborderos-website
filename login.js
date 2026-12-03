@@ -7,7 +7,8 @@ const result = document.querySelector('#workspace-result');
 const logo = document.querySelector('#workspace-logo');
 const company = document.querySelector('#workspace-company');
 const workspaceUrl = document.querySelector('#workspace-url');
-const openLink = document.querySelector('#workspace-open');
+const continueButton = document.querySelector('#workspace-continue');
+let resolvedSlug = null;
 
 function normalizeSlug(value) {
   return value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
@@ -26,14 +27,17 @@ function showWorkspace(slug, workspace) {
   logo.style.backgroundSize = 'contain';
   company.textContent = workspace.companyName;
   workspaceUrl.textContent = hostname;
-  openLink.href = `https://${hostname}`;
   result.hidden = false;
   status.textContent = 'Workspace found.';
   status.className = 'workspace-status success';
+  resolvedSlug = slug;
+  continueButton.textContent = 'Continue to platform';
 }
 
 function showNotFound() {
+  resolvedSlug = null;
   result.hidden = true;
+  continueButton.textContent = 'Continue';
   status.textContent = 'We could not find that workspace. Check the name and try again.';
   status.className = 'workspace-status error';
 }
@@ -47,7 +51,13 @@ form.addEventListener('submit', async (event) => {
     input.focus();
     return;
   }
+  if (resolvedSlug === slug) {
+    window.location.assign(`https://${slug}.pos.xborderos.com`);
+    return;
+  }
   result.hidden = true;
+  continueButton.disabled = true;
+  continueButton.textContent = 'Looking up…';
   status.textContent = 'Looking up your workspace…';
   status.className = 'workspace-status';
   try {
@@ -61,8 +71,22 @@ form.addEventListener('submit', async (event) => {
     if (!response.ok) throw new Error(`Workspace lookup failed with status ${response.status}`);
     showWorkspace(slug, await response.json());
   } catch (error) {
+    resolvedSlug = null;
     result.hidden = true;
     status.textContent = 'Workspace lookup is temporarily unavailable. Please try again.';
     status.className = 'workspace-status error';
+    continueButton.textContent = 'Continue';
+  } finally {
+    continueButton.disabled = false;
+  }
+});
+
+input.addEventListener('input', () => {
+  if (resolvedSlug && normalizeSlug(input.value) !== resolvedSlug) {
+    resolvedSlug = null;
+    result.hidden = true;
+    status.textContent = '';
+    status.className = 'workspace-status';
+    continueButton.textContent = 'Continue';
   }
 });
