@@ -1,8 +1,4 @@
-const mockWorkspaces = Object.freeze({
-  michahotels: { company: 'Micha Hotels', initials: 'MH', color: '#2563eb' },
-  'lagos-grand-hotel': { company: 'Lagos Grand Hotel', initials: 'LG', color: '#0f766e' },
-  acme: { company: 'Acme Commerce', initials: 'AC', color: '#7c3aed' },
-});
+const WORKSPACE_API = 'https://api.xborderos.com/api/v1/public/merchant-portals';
 
 const form = document.querySelector('#workspace-finder');
 const input = document.querySelector('#workspace-slug');
@@ -20,9 +16,20 @@ function normalizeSlug(value) {
 
 function showWorkspace(slug, workspace) {
   const hostname = `${slug}.pos.xborderos.com`;
-  logo.textContent = workspace.initials;
-  logo.style.backgroundColor = workspace.color;
-  company.textContent = workspace.company;
+  const initials = workspace.companyName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join('')
+    .toUpperCase();
+  logo.textContent = workspace.logoUrl ? '' : initials;
+  logo.style.backgroundColor = '#2563eb';
+  logo.style.backgroundImage = workspace.logoUrl ? `url("${workspace.logoUrl.replace(/["\\]/g, '\\$&')}")` : '';
+  logo.style.backgroundPosition = 'center';
+  logo.style.backgroundRepeat = 'no-repeat';
+  logo.style.backgroundSize = 'contain';
+  company.textContent = workspace.companyName;
   workspaceUrl.textContent = hostname;
   openLink.href = `https://${hostname}`;
   result.hidden = false;
@@ -36,7 +43,7 @@ function showNotFound() {
   status.className = 'workspace-status error';
 }
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const slug = normalizeSlug(input.value);
   input.value = slug;
@@ -48,10 +55,21 @@ form.addEventListener('submit', (event) => {
   result.hidden = true;
   status.textContent = 'Looking up your workspace…';
   status.className = 'workspace-status';
-  window.setTimeout(() => {
-    const workspace = mockWorkspaces[slug];
-    workspace ? showWorkspace(slug, workspace) : showNotFound();
-  }, 450);
+  try {
+    const response = await fetch(`${WORKSPACE_API}/${encodeURIComponent(slug)}`, {
+      headers: { Accept: 'application/json' },
+    });
+    if (response.status === 404) {
+      showNotFound();
+      return;
+    }
+    if (!response.ok) throw new Error(`Workspace lookup failed with status ${response.status}`);
+    showWorkspace(slug, await response.json());
+  } catch (error) {
+    result.hidden = true;
+    status.textContent = 'Workspace lookup is temporarily unavailable. Please try again.';
+    status.className = 'workspace-status error';
+  }
 });
 
 exampleButton.addEventListener('click', () => {
