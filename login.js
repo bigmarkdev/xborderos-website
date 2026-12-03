@@ -16,16 +16,13 @@ function normalizeSlug(value) {
 
 function showWorkspace(slug, workspace) {
   const hostname = `${slug}.pos.xborderos.com`;
-  const initials = workspace.companyName
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((word) => word[0])
-    .join('')
-    .toUpperCase();
-  logo.textContent = workspace.logoUrl ? '' : initials;
-  logo.style.backgroundColor = '#2563eb';
-  logo.style.backgroundImage = workspace.logoUrl ? `url("${workspace.logoUrl.replace(/["\\]/g, '\\$&')}")` : '';
+  const placeholder = 'url("assets/icons/company-placeholder.svg")';
+  const merchantLogo = workspace.logoUrl
+    ? `url("${workspace.logoUrl.replace(/["\\]/g, '\\$&')}")`
+    : null;
+  logo.textContent = '';
+  logo.style.backgroundColor = '#eef2f7';
+  logo.style.backgroundImage = merchantLogo ? `${merchantLogo}, ${placeholder}` : placeholder;
   logo.style.backgroundPosition = 'center';
   logo.style.backgroundRepeat = 'no-repeat';
   logo.style.backgroundSize = 'contain';
