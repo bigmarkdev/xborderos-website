@@ -8,12 +8,10 @@ const logo = document.querySelector('#workspace-logo');
 const company = document.querySelector('#workspace-company');
 const workspaceUrl = document.querySelector('#workspace-url');
 const openLink = document.querySelector('#workspace-open');
-const exampleButton = document.querySelector('#example-workspace');
 
 function normalizeSlug(value) {
   return value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
 }
-
 function showWorkspace(slug, workspace) {
   const hostname = `${slug}.pos.xborderos.com`;
   const placeholder = 'url("assets/icons/company-placeholder.svg")';
@@ -67,9 +65,4 @@ form.addEventListener('submit', async (event) => {
     status.textContent = 'Workspace lookup is temporarily unavailable. Please try again.';
     status.className = 'workspace-status error';
   }
-});
-
-exampleButton.addEventListener('click', () => {
-  input.value = 'michahotels';
-  input.focus();
 });
