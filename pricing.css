@@ -46,6 +46,7 @@
 .workspace-input-wrap span:last-child { padding-right: 16px; }
 .workspace-finder .button { width: 100%; border: 0; cursor: pointer; }
 .workspace-status { min-height: 20px; margin: 0 !important; color: var(--muted); font-size: 13px !important; }
+.workspace-status:empty { display: none; }
 .workspace-status.success { color: #087443; }
 .workspace-status.error { color: #b42318; }
 .workspace-result { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 14px; padding: 15px; border: 1px solid #d9e1eb; border-radius: 12px; background: #fff; box-shadow: 0 8px 26px #1427480c; }
